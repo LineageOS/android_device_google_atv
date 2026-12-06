@@ -32,8 +32,10 @@ import android.graphics.drawable.Icon;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.text.TextUtils;
+
 import com.android.tv.twopanelsettings.FullScreenDialogFragment;
 import com.android.tv.twopanelsettings.FullScreenDialogFragmentActivity;
+
 import com.google.android.tv.btservices.BluetoothDeviceService;
 import com.google.android.tv.btservices.BluetoothUtils;
 import com.google.android.tv.btservices.R;
@@ -112,7 +114,7 @@ public class DialogResponseActivity extends FullScreenDialogFragmentActivity
   @Override
   public void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    mDevice = getIntent().getParcelableExtra(KEY_EXTRAS_DEVICE);
+    mDevice = getIntent().getParcelableExtra(KEY_EXTRAS_DEVICE, BluetoothDevice.class);
     bindService(
         new Intent(this, BluetoothUtils.getBluetoothDeviceServiceClass(this)),
         mBtDeviceServiceConnection,

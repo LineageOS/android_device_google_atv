@@ -23,8 +23,8 @@ import static com.google.android.tv.btservices.settings.BluetoothDevicePreferenc
 import static com.google.android.tv.btservices.settings.BluetoothDevicePreferenceFragment.KEY_RENAME;
 import static com.google.android.tv.btservices.settings.BluetoothDevicePreferenceFragment.KEY_UPDATE;
 import static com.google.android.tv.btservices.settings.BluetoothDevicePreferenceFragment.YES;
-import static com.google.android.tv.btservices.settings.ConnectedDevicesSliceProvider.KEY_EXTRAS_DEVICE;
 import static com.google.android.tv.btservices.settings.ConnectedDevicesSliceProvider.KEY_BLUETOOTH_TOGGLE;
+import static com.google.android.tv.btservices.settings.ConnectedDevicesSliceProvider.KEY_EXTRAS_DEVICE;
 import static com.google.android.tv.btservices.settings.SlicesUtil.DIRECTION_BACK;
 import static com.google.android.tv.btservices.settings.SlicesUtil.EXTRAS_DIRECTION;
 
@@ -74,7 +74,7 @@ public class ResponseActivity extends Activity implements
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        mDevice = getIntent().getParcelableExtra(KEY_EXTRAS_DEVICE);
+        mDevice = getIntent().getParcelableExtra(KEY_EXTRAS_DEVICE, BluetoothDevice.class);
         bindService(new Intent(this, BluetoothUtils.getBluetoothDeviceServiceClass(this)),
                 mBtDeviceServiceConnection, Context.BIND_AUTO_CREATE);
         ResponseFragment responseFragment = new ResponseFragment();

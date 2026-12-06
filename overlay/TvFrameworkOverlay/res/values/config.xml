@@ -229,4 +229,8 @@
     <!-- Prevent the InputMethodManagerService from starting up the IME unless
          the currently focused view is a text editor. -->
     <bool name="config_preventImeStartupUnlessTextEditor" android:featureFlag="android.view.inputmethod.prevent_ime_startup_on_tv">true</bool>
+
+    <!-- The number of the max cached process in the system. Set to 32 on TV. The 1024 default value
+         on 16+ is too big for TV. -->
+    <integer name="config_customizedMaxCachedProcesses">32</integer>
 </resources>

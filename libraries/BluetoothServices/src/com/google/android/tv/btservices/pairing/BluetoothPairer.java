@@ -206,7 +206,8 @@ public final class BluetoothPairer {
     }
 
     private void onBondStateChanged(Intent intent) {
-        BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+        BluetoothDevice device =
+                intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
         if (!device.equals(mDevice)) {
             return;
         }
@@ -224,7 +225,8 @@ public final class BluetoothPairer {
     }
 
     private void onConnectionStateChanged(Intent intent) {
-        BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+        BluetoothDevice device =
+                intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
         int state = intent.getIntExtra(BluetoothProfile.EXTRA_STATE, -1);
         if (mDevice == null || !mDevice.equals(device)) {
             Log.e(TAG, "addAsInput (handler): non-device connecting: " + device);

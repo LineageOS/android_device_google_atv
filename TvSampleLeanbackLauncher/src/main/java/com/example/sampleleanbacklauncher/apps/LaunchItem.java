@@ -103,7 +103,7 @@ public class LaunchItem implements Comparable<LaunchItem> {
 
     @Override
     public String toString() {
-        return mLabel + " -- " + mIntent.getComponent().toString();
+        return mLabel + " -- " + mIntent.getComponent();
     }
 
     public String toDebugString() {

@@ -23,10 +23,10 @@ PRODUCT_RELEASE_CONFIG_MAPS += $(wildcard vendor/google_shared/tv/release/gms_ma
 $(call inherit-product, $(SRC_TARGET_DIR)/product/media_system.mk)
 
 $(call inherit-product-if-exists, frameworks/base/data/fonts/fonts.mk)
-$(call inherit-product-if-exists, external/google-fonts/dancing-script/fonts.mk)
-$(call inherit-product-if-exists, external/google-fonts/carrois-gothic-sc/fonts.mk)
-$(call inherit-product-if-exists, external/google-fonts/coming-soon/fonts.mk)
-$(call inherit-product-if-exists, external/google-fonts/cutive-mono/fonts.mk)
+$(call inherit-product-if-exists, external/gf-fonts/dancingscript/fonts.mk)
+$(call inherit-product-if-exists, external/gf-fonts/carroisgothicsc/fonts.mk)
+$(call inherit-product-if-exists, external/gf-fonts/comingsoon/fonts.mk)
+$(call inherit-product-if-exists, external/gf-fonts/cutivemono/fonts.mk)
 $(call inherit-product-if-exists, external/noto-fonts/fonts.mk)
 $(call inherit-product-if-exists, external/roboto-fonts/fonts.mk)
 $(call inherit-product-if-exists, external/hyphenation-patterns/patterns.mk)
@@ -66,6 +66,7 @@ PRODUCT_PACKAGES += \
     screenrecord \
     UserDictionaryProvider \
     VpnDialogs \
+    MtpService \
     com.android.media.tv.remoteprovider
 
 # Use TV PackageInstaller
@@ -76,6 +77,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     ManagedProvisioning
 
+# PRODUCT_USE_LAZY_CAMERASERVER: Whether the product uses lazy cameraserver.
+# Defaults to false to allow lazy cameraserver to be set optionally.
+PRODUCT_USE_LAZY_CAMERASERVER ?= false
 
 # PRODUCT_SUPPORTS_CAMERA: Whether the product supports cameras at all
 # (built-in or external USB camera). When 'false', we drop cameraserver, which
@@ -86,6 +90,13 @@ PRODUCT_PACKAGES += \
 ifneq ($(PRODUCT_SUPPORTS_CAMERA),false)
     PRODUCT_PACKAGES += cameraserver
     PRODUCT_PACKAGES += CameraExtensionsProxy
+
+    # Enable lazy cameraserver to start cameraserver only when a USB camera is detected
+    ifeq ($(RELEASE_LAZY_CAMERASERVER),true)
+      ifeq ($(PRODUCT_USE_LAZY_CAMERASERVER),true)
+        TARGET_LAZY_CAMERASERVER := true
+      endif
+    endif
 else
     # When cameraserver is not included, we need to configure Camera API to not
     # connect to it.
@@ -111,6 +122,7 @@ PRODUCT_PACKAGES += preinstalled-packages-atv-system.xml
 $(call soong_config_set,system_services,without_hal,vibrator)
 $(call soong_config_set,google_tv,using_tv_gki,true)
 $(call soong_config_set_bool,google_tv,is_tv_device,true)
+$(call soong_config_set,emoji_fonts,emoji_font_type,COLRv1)
 
 # TV IO Watchdog Daemon
 PRODUCT_PACKAGES += iowatchdogd
@@ -118,3 +130,10 @@ PRODUCT_PACKAGES += iowatchdogd
 # SELinux policies for IO Watchdog
 PRODUCT_PUBLIC_SEPOLICY_DIRS += packages/services/Car/cpp/watchdog/ioserver/sepolicy/public
 PRODUCT_PRIVATE_SEPOLICY_DIRS += packages/services/Car/cpp/watchdog/ioserver/sepolicy/private
+
+# Opt out optional system services
+PRODUCT_SYSTEM_PROPERTIES += \
+    config.disable_systemtextclassifier=true \
+    ro.system_settings.service.adservices_enabled=false \
+    ro.system_settings.service.backgound_install_control_enabled=false \
+    ro.system_settings.service.odp_enabled=false

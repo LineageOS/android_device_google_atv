@@ -30,9 +30,9 @@
     <string name="settings_cancel" msgid="1284029950430684039">"रद्द गर्नुहोस्"</string>
     <string name="settings_bt_update" msgid="8210371540974244481">"रिमोट अपडेट"</string>
     <string name="settings_bt_update_software_available" msgid="7002004529854458452">"नयाँ सफ्टवेयर उपलब्ध छ"</string>
-    <string name="settings_bt_update_available" msgid="414405852666517260">"अद्यावधिक उपलब्ध छ"</string>
+    <string name="settings_bt_update_available" msgid="414405852666517260">"अपडेट उपलब्ध"</string>
     <string name="settings_bt_update_not_necessary" msgid="6906777343269759565">"रिमोट अप टु डेट छ"</string>
-    <string name="settings_bt_update_failed" msgid="2593228509570726064">"रिमोट अद्यावधिक गर्न सकिएन"</string>
+    <string name="settings_bt_update_failed" msgid="2593228509570726064">"रिमोट अपडेट गर्न सकिएन"</string>
     <string name="settings_bt_update_error" msgid="6267154862961568780">"हामीले तपाईंको रिमोट अपडेट गर्दा कुनै समस्याको आयो। कृपया फेरि प्रयास गर्नुहोस्।"</string>
     <string name="settings_bt_update_please_wait" msgid="8029641271132945499">"कृपया पर्खनुहोस्"</string>
     <string name="settings_bt_update_needs_repair" msgid="1310917691218455907">"आफ्नो रिमोटलाई फेरि कनेक्ट गर्नुहोस्"</string>

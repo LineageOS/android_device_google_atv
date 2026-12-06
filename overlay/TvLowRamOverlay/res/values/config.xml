@@ -18,4 +18,12 @@
     <!-- Prevent the InputMethodManagerService from starting up the IME unless
       the currently focused view is a text editor. -->
     <bool name="config_preventImeStartupUnlessTextEditor">true</bool>
+
+    <!-- The number of the max cached process in the system. Set to 16 on low
+      ram devices. -->
+    <integer name="config_customizedMaxCachedProcesses">16</integer>
+
+    <!-- The number of the max empty processes in the system. Note that this limit is
+         only applied when ActivityManager.isLowRamDeviceStatic() is true. -->
+    <integer name="config_customizedMaxEmptyProcesses">8</integer>
 </resources>

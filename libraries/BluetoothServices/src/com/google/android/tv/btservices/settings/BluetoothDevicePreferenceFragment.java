@@ -350,7 +350,7 @@ public class BluetoothDevicePreferenceFragment extends LeanbackPreferenceFragmen
         BluetoothDeviceProvider btDeviceProvider = getBluetoothDeviceProvider();
 
         Bundle args = getArguments();
-        mDevice = args.getParcelable(ARG_BT_DEVICE);
+        mDevice = args.getParcelable(ARG_BT_DEVICE, BluetoothDevice.class);
         mPrefGroup = getPreferenceManager().createPreferenceScreen(preferenceContext);
         mPrefGroup.setOrderingAsAdded(false);
         mPrefGroup.setKey(KEY_BT_DEVICE_PREF);

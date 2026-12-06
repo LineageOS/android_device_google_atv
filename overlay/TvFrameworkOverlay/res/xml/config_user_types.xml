@@ -14,11 +14,20 @@
      limitations under the License.
 -->
 <user-types version="1">
+    <!-- For historical reasons, setting max to 6. But probably none are needed. -->
+    <full-type name="android.os.usertype.full.SECONDARY"
+                max-allowed="6" />
+
     <profile-type
         name="com.android.tv.profile"
+        max-allowed="6"
         max-allowed-per-parent="6">
+        <user-properties
+            showInLauncher="1"
+            showInSettings="1" />
     </profile-type>
 
+    <!-- Legacy migration from MANAGED profile since Android TV no longer supports managed profiles. -->
     <change-user-type
         from="android.os.usertype.profile.MANAGED"
         to="com.android.tv.profile"

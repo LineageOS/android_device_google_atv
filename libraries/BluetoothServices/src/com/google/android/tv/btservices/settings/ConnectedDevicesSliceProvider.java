@@ -19,7 +19,6 @@ package com.google.android.tv.btservices.settings;
 import static android.app.PendingIntent.FLAG_IMMUTABLE;
 import static android.app.PendingIntent.FLAG_UPDATE_CURRENT;
 import static android.content.Intent.FLAG_RECEIVER_FOREGROUND;
-import static android.media.tv.flags.Flags.hdmiControlEnhancedBehavior;
 import static android.media.tv.flags.Flags.enableLeAudioUnicastUi;
 
 import static com.android.tv.twopanelsettings.slices.SlicesConstants.EXTRA_SLICE_FOLLOWUP;
@@ -867,7 +866,7 @@ public class ConnectedDevicesSliceProvider extends SliceProvider implements
         // Allow the user to choose the behavior of their device when losing active source.
         // This setting should be visible only on playback devices (OTTs/STBs) and it should be
         // available to be toggled only when CEC is enabled.
-        if (hdmiControlEnhancedBehavior() && PowerUtils.isPlaybackDevice(context)) {
+        if (PowerUtils.isPlaybackDevice(context)) {
             final boolean isEnabledGoToSleepOnActiveSourceLost =
                     PowerUtils.isEnabledGoToSleepOnActiveSourceLost(context);
             Intent intentGoToSleepOnActiveSourceLost = new Intent(context,

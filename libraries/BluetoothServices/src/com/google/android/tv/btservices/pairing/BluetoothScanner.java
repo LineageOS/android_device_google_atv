@@ -199,7 +199,8 @@ public class BluetoothScanner {
 
             if (BluetoothDevice.ACTION_FOUND.equals(action)) {
                 final BluetoothDevice btDevice =
-                        intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+                        intent.getParcelableExtra(
+                                BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
                 final String address = btDevice.getAddress();
                 final String name = btDevice.getName();
 

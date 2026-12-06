@@ -27,10 +27,10 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
-import android.content.SharedPreferences;
 import android.os.Binder;
 import android.os.Handler;
 import android.os.IBinder;
@@ -38,7 +38,9 @@ import android.os.Looper;
 import android.provider.Settings;
 import android.util.Log;
 import android.widget.Toast;
+
 import com.android.settingslib.bluetooth.CachedBluetoothDevice;
+
 import com.google.android.tv.btservices.remote.DefaultProxy;
 import com.google.android.tv.btservices.remote.DfuBinary;
 import com.google.android.tv.btservices.remote.DfuManager;
@@ -50,13 +52,14 @@ import com.google.android.tv.btservices.remote.Version;
 import com.google.android.tv.btservices.settings.BluetoothDeviceProvider;
 import com.google.common.base.Stopwatch;
 import com.google.common.base.Ticker;
+
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -106,6 +109,9 @@ public abstract class BluetoothDeviceService
         public void onReceive(Context context, Intent intent) {
             final String action = intent.getAction();
             final BluetoothDevice device = getDeviceHelper(intent);
+            if (device == null) {
+                return;
+            }
             // The sequence of a typical connection is: acl connected, bonding, bonded, profile
             // connecting, profile connected.
             if (BluetoothDevice.ACTION_BOND_STATE_CHANGED.equals(action)) {
@@ -124,6 +130,9 @@ public abstract class BluetoothDeviceService
                 }
             } else {
                 switch (action) {
+                    case BluetoothAdapter.ACTION_CONNECTION_STATE_CHANGED:
+                        mHandler.post(() -> onDeviceUpdated(device));
+                        break;
                     case BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED:
                         int state = intent.getIntExtra(BluetoothProfile.EXTRA_STATE, -1);
                         mHandler.post(() -> onA2dpConnectionStateChanged(device, state));
@@ -196,7 +205,7 @@ public abstract class BluetoothDeviceService
         if (intent == null) {
             return null;
         }
-        return intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+        return intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice.class);
     }
 
     protected static List<BluetoothDevice> getDevices() {
@@ -808,6 +817,7 @@ public abstract class BluetoothDeviceService
         filter.addAction(BluetoothDevice.ACTION_ACL_DISCONNECTED);
         filter.addAction(BluetoothDevice.ACTION_BOND_STATE_CHANGED);
         filter.addAction(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED); // Headset connection
+        filter.addAction(BluetoothAdapter.ACTION_CONNECTION_STATE_CHANGED);
         registerReceiver(mBluetoothReceiver, filter);
         for (BluetoothDevice device : getDevices()) {
             if (device.isConnected()) {
